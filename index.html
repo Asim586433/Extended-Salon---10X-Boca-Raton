@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extended Salon | 10X Boca Raton</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark-gray: #1a1a1a;
+            --light-gray: #f5f5f5;
+            --medium-gray: #888;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark-gray);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--dark-gray);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--gold);
+        }
+        
+        .logo i {
+            margin-right: 8px;
+            font-size: 24px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 400;
+            font-size: 15px;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--gold);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--dark-gray);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.3)), 
+                        url('https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+            margin-top: 0;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            font-weight: 300;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: var(--gold);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover {
+            background-color: #b8941f;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* About Section */
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 42px;
+            color: var(--dark-gray);
+            margin-bottom: 15px;
+        }
+        
+        .divider {
+            width: 60px;
+            height: 2px;
+            background-color: var(--gold);
+            margin: 0 auto;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 40px;
+        }
+        
+        .about-text h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--medium-gray);
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            height: 500px;
+            background: url('https://images.unsplash.com/photo-1605497788044-5a32c7078486?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80') no-repeat center center/cover;
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: var(--light-gray);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--white);
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 3px solid var(--gold);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .service-icon {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .service-card p {
+            color: var(--medium-gray);
+            margin-bottom: 20px;
+        }
+        
+        .price {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+        
+        /* Stylists Section */
+        .stylists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .stylist-card {
+            text-align: center;
+        }
+        
+        .stylist-image {
+            width: 100%;
+            height: 350px;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stylist-image:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 70%, rgba(0,0,0,0.7));
+        }
+        
+        .stylist1 { background-image: url('https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80'); }
+        .stylist2 { background-image: url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1486&q=80'); }
+        .stylist3 { background-image: url('https://images.unsplash.com/photo-1562169179-090b5d3d8f7d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1450&q=80'); }
+        
+        .stylist-card h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .stylist-card p {
+            color: var(--gold);
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+        
+        /* Booking Section */
+        .booking {
+            background-color: var(--light-gray);
+        }
+        
+        .booking-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .booking-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 40px;
+        }
+        
+        .booking-text h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        
+        .booking-form {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--white);
+            padding: 40px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        
+        /* Testimonials */
+        .testimonials-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .testimonial {
+            text-align: center;
+            padding: 40px;
+            background-color: var(--light-gray);
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .testimonial.active {
+            display: block;
+        }
+        
+        .testimonial-text {
+            font-size: 20px;
+            font-style: italic;
+            margin-bottom: 30px;
+            color: var(--dark-gray);
+        }
+        
+        .client-name {
+            font-weight: 600;
+            color: var(--gold);
+        }
+        
+        .client-residence {
+            font-size: 14px;
+            color: var(--medium-gray);
+        }
+        
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+        
+        .dot.active {
+            background-color: var(--gold);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 80px 0 30px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+            padding-right: 20px;
+        }
+        
+        .footer-column h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+        
+        .footer-column p {
+            color: #bbb;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            list-style: none;
+        }
+        
+        .contact-info li {
+            margin-bottom: 15px;
+            color: #bbb;
+        }
+        
+        .contact-info i {
+            color: var(--gold);
+            margin-right: 10px;
+            width: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--gold);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 14px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 48px;
+            }
+            
+            .about-text, .booking-text {
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-crown"></i>
+                Extended<span>Salon</span>
+            </a>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#stylists">Stylists</a></li>
+                <li><a href="#booking">Book Now</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Exclusive Hair Salon for 10X Boca Raton Residents</h1>
+            <p>Experience luxury hair care within the privacy and convenience of your own community. Extended Salon offers personalized, expert services exclusively for 10X residents.</p>
+            <a href="#booking" class="btn">Book Your Appointment</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Extended Salon Experience</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Luxury Hair Care Within Your Residence</h3>
+                    <p>Extended Salon is an exclusive, resident-only hair salon located within the prestigious 10X Boca Raton apartment community. Our philosophy is simple: provide the highest quality hair services in a private, luxurious setting that complements the sophisticated lifestyle of our residents.</p>
+                    <p>Our expert stylists specialize in creating personalized looks that enhance your natural beauty while reflecting your individual style. From precision cuts to bespoke coloring, every service is tailored to meet the unique needs of our discerning clientele.</p>
+                    <p>Experience the convenience of world-class hair care without leaving your community. At Extended Salon, we're not just styling hair—we're cultivating confidence and elegance for the residents of 10X Boca Raton.</p>
+                </div>
+                <div class="about-image"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3>Precision Cutting</h3>
+                    <p>Expert cuts tailored to your face shape, hair texture, and lifestyle. Our stylists use advanced techniques to create the perfect shape and movement.</p>
+                    <div class="price">Starting at $85</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Custom Coloring</h3>
+                    <p>From natural enhancements to bold transformations, our color specialists use premium products to achieve your desired look with precision and care.</p>
+                    <div class="price">Starting at $120</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Hair Treatments</h3>
+                    <p>Restorative treatments designed to repair, strengthen, and nourish your hair. Using luxury products to restore health and vitality to damaged hair.</p>
+                    <div class="price">Starting at $75</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-fan"></i>
+                    </div>
+                    <h3>Blowout & Styling</h3>
+                    <p>Professional blowouts and styling for any occasion. Perfect for residents seeking a polished look for business, social events, or everyday elegance.</p>
+                    <div class="price">Starting at $65</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Gentlemen's Grooming</h3>
+                    <p>Expert cuts, beard trims, and grooming services tailored for the modern gentleman. Precision and attention to detail for a refined appearance.</p>
+                    <div class="price">Starting at $55</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Bridal & Special Events</h3>
+                    <p>Complete bridal and special occasion services including trials, day-of styling, and group appointments for weddings and important events.</p>
+                    <div class="price">Consultation Required</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stylists Section -->
+    <section class="section" id="stylists">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Master Stylists</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="stylists-grid">
+                <div class="stylist-card">
+                    <div class="stylist-image stylist1"></div>
+                    <h3>Isabella Rossi</h3>
+                    <p>Creative Director & Color Specialist</p>
+                    <p>With over 12 years of experience, Isabella specializes in bespoke color formulations and cutting-edge techniques.</p>
+                </div>
+                <div class="stylist-card">
+                    <div class="stylist-image stylist2"></div>
+                    <h3>Marcus Chen</h3>
+                    <p>Master Cutter & Texture Expert</p>
+                    <p>Marcus is renowned for his precision cutting skills and expertise in working with all hair textures and types.</p>
+                </div>
+                <div class="stylist-card">
+                    <div class="stylist-image stylist3"></div>
+                    <h3>Sophia Laurent</h3>
+                    <p>Treatment Specialist & Stylist</p>
+                    <p>Sophia focuses on hair health and restoration, using her extensive knowledge of treatments to transform damaged hair.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Resident Experiences</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial active">
+                    <p class="testimonial-text">"Having Extended Salon within 10X has completely transformed my beauty routine. The convenience is unparalleled, and the quality rivals the top salons in Miami. Isabella's color work is simply magical."</p>
+                    <p class="client-name">Alexandra V.</p>
+                    <p class="client-residence">10X Boca Raton Resident | Penthouse 42B</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"As a busy executive, the time I save by having a luxury salon right in my building is invaluable. Marcus gives me the perfect cut every time - it's consistently excellent and requires minimal styling."</p>
+                    <p class="client-name">Michael R.</p>
+                    <p class="client-residence">10X Boca Raton Resident | Residence 18C</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"Sophia restored my hair after years of damage. Her treatment plan brought back shine and health I hadn't seen in a decade. The privacy and exclusivity of the salon make every visit feel special."</p>
+                    <p class="client-name">Gabrielle S.</p>
+                    <p class="client-residence">10X Boca Raton Resident | Residence 32A</p>
+                </div>
+                <div class="slider-dots">
+                    <span class="dot active" data-slide="0"></span>
+                    <span class="dot" data-slide="1"></span>
+                    <span class="dot" data-slide="2"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="section booking" id="booking">
+        <div class="container">
+            <div class="section-title">
+                <h2>Book Your Appointment</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="booking-container">
+                <div class="booking-text">
+                    <h3>Exclusive Access for 10X Residents</h3>
+                    <p>To maintain our exclusive environment and ensure personalized attention, Extended Salon operates by appointment only. Our booking system verifies 10X residency automatically.</p>
+                    <p>Please have your 10X resident identification ready when booking. New clients are required to complete a brief consultation prior to their first service.</p>
+                    <p>Appointment times are limited to ensure each resident receives our full attention. We recommend booking at least one week in advance for prime time slots.</p>
+                </div>
+                <form class="booking-form" id="bookingForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="unit">10X Unit Number</label>
+                        <input type="text" id="unit" required placeholder="e.g., 24B, Penthouse 3">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service Requested</label>
+                        <select id="service" required>
+                            <option value="">Select a service</option>
+                            <option value="cut">Precision Cutting</option>
+                            <option value="color">Custom Coloring</option>
+                            <option value="treatment">Hair Treatment</option>
+                            <option value="blowout">Blowout & Styling</option>
+                            <option value="grooming">Gentlemen's Grooming</option>
+                            <option value="bridal">Bridal/Special Event</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="stylist">Preferred Stylist (Optional)</label>
+                        <select id="stylist">
+                            <option value="">No preference</option>
+                            <option value="isabella">Isabella Rossi</option>
+                            <option value="marcus">Marcus Chen</option>
+                            <option value="sophia">Sophia Laurent</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Preferred Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <button type="submit" class="btn">Request Appointment</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Extended Salon</h3>
+                    <p>An exclusive, resident-only hair salon within the luxury 10X Boca Raton apartment community. Providing premium hair services in a private, sophisticated setting.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Salon Hours</h3>
+                    <ul class="contact-info">
+                        <li><i class="far fa-clock"></i> Tuesday - Friday: 9am - 7pm</li>
+                        <li><i class="far fa-clock"></i> Saturday: 10am - 6pm</li>
+                        <li><i class="far fa-clock"></i> Sunday & Monday: Closed</li>
+                        <li><i class="fas fa-exclamation-circle"></i> By appointment only</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact & Location</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Within 10X Boca Raton</li>
+                        <li><i class="fas fa-lock"></i> Private Salon Entrance, Level 3</li>
+                        <li><i class="fas fa-phone"></i> (561) 555-EXTEND</li>
+                        <li><i class="far fa-envelope"></i> salon@10xbocaraton.com</li>
+                        <li><i class="fas fa-key"></i> Access restricted to 10X residents</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Extended Salon at 10X Boca Raton. All rights reserved. | Exclusively for 10X Boca Raton residents</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Testimonial Slider
+        const testimonials = document.querySelectorAll('.testimonial');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+        
+        function showSlide(n) {
+            testimonials.forEach(testimonial => testimonial.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            currentSlide = (n + testimonials.length) % testimonials.length;
+            
+            testimonials[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+        
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+        
+        // Auto-advance testimonials
+        setInterval(() => {
+            showSlide(currentSlide + 1);
+        }, 5000);
+        
+        // Booking Form Submission
+        const bookingForm = document.getElementById('bookingForm');
+        
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const unit = document.getElementById('unit').value;
+            const service = document.getElementById('service').value;
+            
+            // In a real app, this would submit to a server
+            // For demo purposes, we'll just show an alert
+            alert(`Thank you, ${name} from Unit ${unit}! Your appointment request for ${getServiceName(service)} has been received. Our concierge will contact you within 24 hours to confirm your appointment.`);
+            
+            // Reset form
+            bookingForm.reset();
+        });
+        
+        function getServiceName(serviceValue) {
+            const services = {
+                'cut': 'Precision Cutting',
+                'color': 'Custom Coloring',
+                'treatment': 'Hair Treatment',
+                'blowout': 'Blowout & Styling',
+                'grooming': 'Gentlemen\'s Grooming',
+                'bridal': 'Bridal/Special Event'
+            };
+            
+            return services[serviceValue] || 'your selected service';
+        }
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if(window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                header.style.padding = '0';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
+                header.style.padding = '';
+            }
+        });
+        
+        // Set minimum date for booking to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').min = today;
+    </script>
+</body>
+</html>
